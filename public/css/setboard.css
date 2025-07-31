@@ -1,0 +1,25 @@
+.spare-pieces-top-4028b{
+    position: absolute;
+    z-index: 10;
+    top: 0;
+    padding-left: 180px!important;
+}
+.spare-pieces-top-4028b img{
+    width: 70px !important;
+    height: 70px !important;
+    display: inline-flex;
+}
+
+
+
+
+.spare-pieces-bottom-ae20f{
+    position: absolute;
+    z-index: 10;
+    padding-left: 180px!important;
+}
+.spare-pieces-bottom-ae20f img{
+    width: 70px !important;
+    height: 70px !important;
+    display: inline-flex;
+}

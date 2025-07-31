@@ -123,6 +123,8 @@
                                 </div>
                             </div>
                         </div>
+                        @livewire('promotion');
+
                     </main>
     
                     <script src="/script/jquery-3.7.1.min.js"></script>

@@ -95,7 +95,7 @@ class AddVariation extends Component
         $fenedExplode = explode(" && ",$fenedPost);
         $fenedTrim = array_map("trim",$fenedExplode);
         $fenedFilter = array_values(array_filter($fenedTrim));
-        unset($fenedFilter[0]);
+        // unset($fenedFilter[0]);
         $newfenedFilter = array_values($fenedFilter);
         $this->wirenewfenedFilter = $newfenedFilter;
     }
@@ -114,6 +114,7 @@ class AddVariation extends Component
         $moveSourcemap = array_map("trim",$moveSource);
         $moveSourcefilter = array_values(array_filter($moveSourcemap));
         $this->wiremoveSourcefilter = $moveSourcefilter;
+
     }
 
     public function getMoveCastling($moveSourcefilter){
@@ -203,3 +204,4 @@ class AddVariation extends Component
         return view('livewire.add-variation');
     }
 }
+

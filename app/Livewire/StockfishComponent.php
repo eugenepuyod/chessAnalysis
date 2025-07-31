@@ -18,6 +18,8 @@ class StockfishComponent extends Component
     public $counter = 0;
     public $toggleFlip;
 
+    public $getTurn = '';
+
     protected $listeners = ['updateInputValue','toggleUpdated' => 'updateToggle'];
 
     public function updateInputValue($value)
@@ -25,6 +27,10 @@ class StockfishComponent extends Component
         $this->inputValue = $value;  // Update the property with the received value
         $this->fen = $value;
 
+    }
+
+    public function updateGetTurn($value){
+        $this->getTurn = $value;
     }
 
     public function updateToggle($value)
@@ -109,12 +115,22 @@ class StockfishComponent extends Component
                 // preg_match('/\b[a-h][1-8][a-h][1-8]\b/', $string, $matches);
                 // $formattedMove = implode('-', str_split($matches[0], 2));
 
+                // $getOdd = "";
+                // if($this->counter % 2 !== 0){
+                //     $getOdd = "<span class='bestmovebg bestbgw'></span>";
+                // }else{
+                //     $getOdd = "<span class='bestmovebg bestbgb'></span>";
+                // }
+                
+
                 $getOdd = "";
-                if($this->counter % 2 !== 0){
+                if($this->getTurn === "w"){
                     $getOdd = "<span class='bestmovebg bestbgw'></span>";
                 }else{
                     $getOdd = "<span class='bestmovebg bestbgb'></span>";
                 }
+
+            
                 $explodestring = explode(" ", $string); 
                 $moveStart = substr($explodestring[0], 0, 2);
                 $moveEnd = substr($explodestring[0], 2, 2);

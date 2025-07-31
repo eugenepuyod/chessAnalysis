@@ -12,6 +12,7 @@ use App\Livewire\AllGames;
 use App\Livewire\DetailPage;
 use App\Livewire\HomePage;
 use App\Livewire\NewPage;
+use App\Livewire\SetBoard;
 use App\Livewire\StockDetails;
 
 Route::view('/', 'welcome');
@@ -31,6 +32,10 @@ Route::get('main-board', MainBoard::class)
 Route::get('json-page', JsonPage::class)
     ->middleware(['auth'])
     ->name('json-page');
+
+Route::get('set-board', SetBoard::class)
+    ->middleware(['auth'])
+    ->name('set-board');
 
 Route::get('new-page', NewPage::class)
     ->middleware(['auth'])

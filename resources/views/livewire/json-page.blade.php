@@ -81,10 +81,22 @@
                                         </div>
                                     </button>
                                 </div>
+                                <div  class="pb-[10px] mt-[5px]">
+                                    <a href="/set-board" wire:navigate>
+                                    <button wire:ignore.self id="setpos" class="mt-[10px] w-[100%] bg-[#3C3B39] hover:bg-[#454341] text-white font-bold py-2 rounded">
+                                        <div style="margin:0 auto" class="w-[150px] display-block">                                            
+                                            <svg class="h-6 w-6 text-[#C3C3C2] absolute hover:text-[#fff]"  fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                                            <span class="ml-[5px] text-[#C3C3C2] hover:text-[#fff]">Set Board</span>
+                                        </div>
+                                    </button>
+                                    </a>
+                                </div>
                                 
                             </div>
                         </div>
                     </div>
+                    @livewire('promotion')
+                    
                 </main>
 
                 <script src="/script/jquery-3.7.1.min.js"></script>

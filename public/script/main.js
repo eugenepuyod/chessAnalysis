@@ -3,6 +3,8 @@
 
 
 
+
+
 function allowlegalmoves() {
   var board = null;
   var game = new Chess();
@@ -24,6 +26,7 @@ function allowlegalmoves() {
   var $moveIdId = $("#moveIdId");
   var $wiremoveId = $("#wiremoveId");
   var $wiregameturn = $("#wiregameturn");
+  var $getTurn = $("#getTurn");
 
   var $moveSourceId = $("#moveSourceId");
   var $wiremoveSourceId = $("#wiremoveSourceId");
@@ -35,6 +38,44 @@ function allowlegalmoves() {
   // var $formselect = $("select#formselect");
   var datafened = [];
   var datafenedString = "";
+
+
+  let pendingMove = null;
+
+  let fendata = ['rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'];
+  let variationData = [];
+  let countFenArray = 0;
+  let countVariationArray = 0;
+
+  let countTotalClick = 0;
+  
+
+
+
+
+
+
+  
+  // // game.load('rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2');
+
+  // // Custom move
+  // const move = game.move({ from: "e2", to: "e4" });
+
+  // if (move) {
+  // console.log("Move successful:", move);
+  // console.log(game.ascii());
+  // } else {
+  // console.log("Invalid move!");
+  // }
+
+
+
+
+
+
+
+
+
 
 
   function onDragStart(source, piece, position, orientation) {
@@ -51,7 +92,63 @@ function allowlegalmoves() {
   }
 
   function onDrop(source, target, piece) {
-    // see if the move is legal
+  
+    // Check if it's a promotion square
+    const pieces = game.get(source);
+    if (pieces && pieces.type === "p" && (target[1] === "1" || target[1] === "8")) 
+    {
+      pendingMove = { from: source, to: target, piece: piece };
+      document.getElementById("promotionContainer").style.display = "block";
+      document.getElementById("promotionModal").style.display = "block";
+
+      // piece = pendingMove.piece;
+      // source = pendingMove.from;
+      // target = pendingMove.to;
+
+      // moveIdArray += piece + source + target + " ";
+      // moveSourceArray += source + "-" + target + " ";
+      // // $moveId.html(moveIdArray);
+      // // $moveIdId.val(moveIdArray);
+
+      // // $wiremoveId.html(moveIdArray); // updating
+      // let moveidDynamicFromKey = "";
+      // let moveSourceArrayDynamicFromKey = "";
+      // if(allowlegalmoves.getVariationData().length > 0){
+      //   for(let i = 0; i < allowlegalmoves.getVariationData().length; i++){
+      //     let movefrom = allowlegalmoves.getVariationData()[i].from;
+      //     let moveto = allowlegalmoves.getVariationData()[i].to;
+      //     let movepiece = allowlegalmoves.getVariationData()[i].piece;
+      //     let mergethesemove = movepiece+movefrom+moveto+" ";
+      //     let mergeSourceArray = movefrom+"-"+moveto+" ";
+
+      //     moveidDynamicFromKey += mergethesemove;
+      //     moveSourceArrayDynamicFromKey += mergeSourceArray
+      //   }
+      // }
+      // $wiremoveId.html(moveidDynamicFromKey); // updating
+      // $moveId.html(moveidDynamicFromKey);
+      // $moveIdId.val(moveidDynamicFromKey);
+
+
+      // $moveSource.html(moveSourceArray);
+      // $moveSourceId.val(moveSourceArray);
+
+      // // $wiremoveSourceId.html(moveSourceArray); // updating
+      // $wiremoveSourceId.html(moveSourceArrayDynamicFromKey); // updating
+
+      
+      // $thisfened = game.fen();
+      // datafenedString += $thisfened +" && ";
+      // $wirefened.html(datafenedString)
+
+      // updateStatus();
+      board.position(game.fen(), true);
+
+      
+      return;
+    }
+
+    // see if the move is legal or normal
     var move = game.move({
       from: source,
       to: target,
@@ -64,18 +161,213 @@ function allowlegalmoves() {
     // illegal move
     if (move === null) return "snapback";
 
+    
+
+    
+
+    
+
+    // game.move({'from':target, 'to':source});
+    // console.log(game.ascii());
+
+
+
+
+    if(countTotalClick > 0){
+      fendata.splice(countTotalClick,countVariationArray);
+      variationData.splice(countTotalClick-1,countVariationArray);
+      // countFenArray = 1;
+      // countVariationArray = 0;
+      countTotalClick = 0;
+    }
+    
+
+
+
+
+
+
+    // create fen data array
+    allowlegalmoves.createFenData();
+    // Count all fen
+    allowlegalmoves.countAllFen();
+    // create variation object
+    variationData.push({ from: source, to: target, piece: piece });
+    
+    allowlegalmoves.updateCountFenArray();
+    allowlegalmoves.updateCountVariationArray();
+
+
+    console.log(game.ascii());
+
+    console.log(allowlegalmoves.getVariationData());
+    console.log(allowlegalmoves.getFenData());
+
+    console.log(countVariationArray);
+    console.log(countFenArray-1);
+    console.log(countTotalClick);
+
+
+    // console.log(allowlegalmoves.getFenData());
+    // console.log(allowlegalmoves.getVariationData());
+    
+    // updating wirefened
     updateStatus();
 
+    // updating wiremoveId
     moveIdArray += piece + source + target + " ";
     moveSourceArray += source + "-" + target + " ";
-    $moveId.html(moveIdArray);
-    $moveIdId.val(moveIdArray);
-    $wiremoveId.html(moveIdArray);
+    // $moveId.html(moveIdArray);
+    // $moveIdId.val(moveIdArray);
+
+    // $wiremoveId.html(moveIdArray); // updating
+    let moveidDynamicFromKey = "";
+    let moveSourceArrayDynamicFromKey = "";
+    if(allowlegalmoves.getVariationData().length > 0){
+      for(let i = 0; i < allowlegalmoves.getVariationData().length; i++){
+        let movefrom = allowlegalmoves.getVariationData()[i].from;
+        let moveto = allowlegalmoves.getVariationData()[i].to;
+        let movepiece = allowlegalmoves.getVariationData()[i].piece;
+        let mergethesemove = movepiece+movefrom+moveto+" ";
+        let mergeSourceArray = movefrom+"-"+moveto+" ";
+
+        moveidDynamicFromKey += mergethesemove;
+        moveSourceArrayDynamicFromKey += mergeSourceArray
+      }
+    }
+    // $wiremoveId.html(moveidDynamicFromKey); // updating
+    $wiremoveId.html(moveidDynamicFromKey); // updating
+    $moveId.html(moveidDynamicFromKey);
+    $moveIdId.val(moveidDynamicFromKey);
 
     $moveSource.html(moveSourceArray);
     $moveSourceId.val(moveSourceArray);
-    $wiremoveSourceId.html(moveSourceArray);
+    // $wiremoveSourceId.html(moveSourceArray); // updating
+    $wiremoveSourceId.html(moveSourceArrayDynamicFromKey); // updating
   }
+
+
+
+
+
+  allowlegalmoves.createFenData = function(){
+    fendata.push(game.fen());
+  }
+
+  allowlegalmoves.getFenData = function(){
+    return fendata;
+  }
+
+  allowlegalmoves.getVariationData = function(){
+    return variationData;
+  }
+
+  allowlegalmoves.countAllFen = function(){
+    return fendata.length;
+  }
+
+  allowlegalmoves.updateCountFenArray = function(){
+    countFenArray = fendata.length;
+  }
+
+  allowlegalmoves.updateCountVariationArray = function(){
+    countVariationArray = variationData.length;
+  }
+
+
+  allowlegalmoves.confirmPromotion = function(){
+    const promotion = document.querySelector('input[name="promotion"]:checked').value;
+    
+    document.getElementById("promotionContainer").style.display = "none";
+    document.getElementById("promotionModal").style.display = "none";
+
+    if (!pendingMove) return;
+
+  
+
+    // game.move({'from':pendingMove.from, 'to':pendingMove.to});
+    // // board.position(fenData);
+
+    
+
+    
+
+    const move = game.move({
+      from: pendingMove.from,
+      to: pendingMove.to,
+      promotion: promotion
+    });
+
+    // create variation array
+    variationData.push(pendingMove);
+    // create fen array
+    fendata.push(game.fen());
+
+    console.log(allowlegalmoves.getFenData());
+    console.log(allowlegalmoves.getVariationData());
+    console.log(game.ascii());
+
+    pendingMove = null;
+
+    if (move === null) {
+      board.position(game.fen(), true); // Reset board
+      return "snapback";
+    }
+
+    // // ===========================
+
+    
+    // // piece = pendingMove.piece;
+    // //   source = pendingMove.from;
+    // //   target = pendingMove.to;
+
+    // //   moveIdArray += piece + source + target + " ";
+    // //   moveSourceArray += source + "-" + target + " ";
+    //   // $moveId.html(moveIdArray);
+    //   // $moveIdId.val(moveIdArray);
+
+    //   // $wiremoveId.html(moveIdArray); // updating
+    //   let moveidDynamicFromKey = "";
+    //   let moveSourceArrayDynamicFromKey = "";
+    //   if(allowlegalmoves.getVariationData().length > 0){
+    //     for(let i = 0; i < allowlegalmoves.getVariationData().length; i++){
+    //       let movefrom = allowlegalmoves.getVariationData()[i].from;
+    //       let moveto = allowlegalmoves.getVariationData()[i].to;
+    //       let movepiece = allowlegalmoves.getVariationData()[i].piece;
+    //       let mergethesemove = movepiece+movefrom+moveto+" ";
+    //       let mergeSourceArray = movefrom+"-"+moveto+" ";
+
+    //       moveidDynamicFromKey += mergethesemove;
+    //       moveSourceArrayDynamicFromKey += mergeSourceArray
+    //     }
+    //   }
+    //   $wiremoveId.html(moveidDynamicFromKey); // updating
+    //   $moveId.html(moveidDynamicFromKey);
+    //   $moveIdId.val(moveidDynamicFromKey);
+
+
+    //   // $moveSource.html(moveSourceArray);
+    //   // $moveSourceId.val(moveSourceArray);
+
+    //   $moveSource.html(moveSourceArrayDynamicFromKey);
+    //   $moveSourceId.val(moveSourceArrayDynamicFromKey);
+
+    //   // $wiremoveSourceId.html(moveSourceArray); // updating
+    //   $wiremoveSourceId.html(moveSourceArrayDynamicFromKey); // updating
+
+    // // ===========================
+
+
+
+
+    board.position(game.fen(), true);
+    updateStatus();
+    $wiregameVariantion.html(game.vgn());
+    
+  }
+
+
+
 
   // update the board position after the piece snap
   // for castling, en passant, pawn promotion
@@ -137,8 +429,22 @@ function allowlegalmoves() {
     // console.log(datafened);
     $inputfen.val(game.fen());
 
-    $wirefened.html(datafenedString)
+
+
+    // $wirefened.html(datafenedString) // updating
+    // $wirefened.html("") // updating
+    let newDataFenedString = "";
+    if(allowlegalmoves.getFenData().length > 0){
+      for(var i = 1; i < allowlegalmoves.getFenData().length; i++){
+        newDataFenedString += allowlegalmoves.getFenData()[i]+" && ";
+      }
+    }
+    
+    $wirefened.html(newDataFenedString) // updating
+
+
     $wiregameturn.html(game.turn())
+    $getTurn.html(game.turn())
 
     jQuery('#sendDataBtn').trigger('click');
     jQuery('#clickWireMaingameVariantion').trigger('click');
@@ -163,7 +469,186 @@ function allowlegalmoves() {
   $("#btnflip").on("click", board.flip);
 
   updateStatus();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
+
+
+
+
+
+  // On Keypress
+  document.onkeydown = function(e) {
+    
+    // jQuery('#timedelayed').addClass('hidden');
+    // jQuery('#pauseresumebutton').addClass('hidden');
+    // jQuery('#pause').addClass('hidden');
+    // jQuery('#pauplayse').addClass('hidden');
+    // jQuery('#play').addClass('hidden');
+    
+    // var rightindex = parseInt(jQuery('#rightindex').text());
+    // var leftindex = parseInt(jQuery('#rightindex').text() - 2);
+    // var setPosition = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+
+    
+
+    // top key
+    if(e.keyCode == 38){
+        // jQuery('#rightindex').text(0);
+        // board.position(setPosition);
+    }
+
+
+    // bottom key
+    if(e.keyCode == 40){   
+        // jQuery('#rightindex').text(fenedVariantion.length);
+        // var lastMoveid = fenedVariantion.length - 1;
+        // var lastMove = fenedVariantion[lastMoveid];
+        // board.position(lastMove);
+    }
+
+
+
+    // right key
+    if(e.keyCode == 39){
+      if(countFenArray === 0 || countFenArray === allowlegalmoves.countAllFen()) return;
+
+      if(countFenArray < allowlegalmoves.countAllFen()){
+        countFenArray++;
+        countTotalClick = countFenArray;
+
+        let fenData = allowlegalmoves.getFenData()[countTotalClick-1];
+        let variationData = allowlegalmoves.getVariationData()[countTotalClick-2];
+        
+        game.move({'from':variationData.from, 'to':variationData.to});
+        board.position(fenData);
+        console.log(game.ascii());
+
+
+        // console.log(variationData);
+        // game.move(variationData);
+      }
+
+      // console.log(countTotalClick);
+
+      // console.log(allowlegalmoves.getFenData());
+      // console.log(allowlegalmoves.getVariationData());
+      // console.log(game.ascii());
+
+
+      // console.log(allowlegalmoves.getFenData()[countTotalClick-1]);
+      // console.log(allowlegalmoves.getVariationData()[countTotalClick-1]);
+
+      // console.log(allowlegalmoves.getFenData());
+      // console.log(allowlegalmoves.getVariationData());
+      // console.log(allowlegalmoves.countAllFen());
+      console.log(countTotalClick);
+
+
+
+        // if(rightindex < fenedVariantion.length){
+        //     jQuery('#rightindex').text(rightindex + 1);
+        // }
+        // for(i = 0; i < fenedVariantion.length; i++){
+        //     if(i === rightindex){
+        //     board.move(variantion[i][0]);
+        //     board.position(fenedVariantion[i]);
+        //     }
+        // }
+    }
+
+
+
+    // left key
+    if(e.keyCode == 37){ 
+      if(countFenArray === 0 || countFenArray === 1) return;
+
+      if(countFenArray > 1){
+        countFenArray--;
+        countTotalClick = countFenArray;
+
+        let fenData = allowlegalmoves.getFenData()[countTotalClick-1];
+        let variationData = allowlegalmoves.getVariationData()[countTotalClick-1];
+        
+        game.undo();
+        board.position(fenData);
+        console.log(game.ascii());
+
+
+        // game.move(variationData);
+        // game.move({'from':'f5', 'to':'f7'});
+
+        
+      }
+
+      // console.log(allowlegalmoves.getFenData());
+      console.log(allowlegalmoves.getVariationData());
+      // console.log(countTotalClick-1);
+      
+
+
+      console.log(countTotalClick);
+      // console.log(allowlegalmoves.getFenData()[countTotalClick-1]);
+      // console.log(allowlegalmoves.getVariationData()[countTotalClick-1]);
+
+
+
+
+      // console.log(allowlegalmoves.countAllFen());
+      // console.log(countFenArray);
+      // console.log(countTotalClick);
+
+      
+      
+
+        // if(rightindex > 0){
+        //     jQuery('#rightindex').text(rightindex - 1);
+        // }
+
+        // for(i = 0; i < fenedVariantion.length; i++){
+        //     if(i === leftindex){
+        //         board.move(variantion[i][0]);
+        //         board.position(fenedVariantion[i]);
+        //     }
+
+
+        //     if(leftindex === -1){
+        //         board.position(setPosition);
+        //     }
+        // }
+
+        
+    }
+  }
+
+  
 }
+
+
 jQuery("document").ready(function () {
   allowlegalmoves();
 });

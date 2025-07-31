@@ -49,18 +49,25 @@
         
         <button id="sendDataBtn" class="hidden bg-red-600 hover:bg-red-700 px-2 py-2 text-white rounded"">Get best move from stockfish</button>
         <button wire:click="callMethod" id="callmethod" class="hidden bg-yellow-600 hover:bg-yellow-700 px-2 py-2 mx-2 my-2 text-white rounded"">submit stockfish</button>
+
+        <div class="hidden" id="getTurn"></div>
     </div>
+    
     
     <script>
         // JavaScript code to trigger Livewire event
         document.getElementById('sendDataBtn').addEventListener('click', function() {
             // Example JavaScript variable
             let jsVariable = document.getElementById("fen").innerText;
+            let getTurn = document.getElementById("getTurn").innerText;
             
             // Emit the event to the Livewire component
             // Livewire.emit('updateInputValue', jsVariable);
             @this.set('inputValue', jsVariable);
             @this.set('fen', jsVariable);
+
+            
+            @this.set('getTurn', getTurn);
             jQuery('#callmethod').trigger('click');
             
         });
