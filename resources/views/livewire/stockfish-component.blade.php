@@ -10,6 +10,8 @@
             <hr class="py-2 mt-1" style="border-top: 1px solid #3C3B39" /> --}}
             
             <p class="hidden">{{ $best_move }}</p>
+            <p class="hidden" id="best_move_start">{{$best_move_start}}</p>
+            <p class="hidden" id="best_move_last">{{$best_move_last}}</p>
             <button wire:loading type="button" style="z-index: 2;" class="absolute h-[38px] w-[165px] my-[90px] mx-[30%] bg-[#454341] rounded px-3 py-2">
                 <div style="position: relative;display: inline-flex;">
                     <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -72,5 +74,29 @@
             
         });
     </script>
+
+    {{-- <script>
+        
+        function fadeOut(el, duration = 500) {
+            const start = performance.now();
+            function tick(timestamp) {
+                const progress = Math.min((timestamp - start) / duration, 1);
+                el.style.opacity = 1 - progress;
+                if (progress < 1) {
+                requestAnimationFrame(tick);
+                } else {
+                el.classList.add('hidden');
+                }
+            }
+            requestAnimationFrame(tick);
+        }
+
+        const el = document.getElementById('arrows');
+        el.addEventListener('mouseenter', () => fadeOut(el, 500));  // 1-second fade
+
+    </script> --}}
+
+
+    
     
 </div>

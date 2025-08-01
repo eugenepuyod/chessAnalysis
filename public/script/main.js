@@ -48,7 +48,9 @@ function allowlegalmoves() {
   let countVariationArray = 0;
 
   let countTotalClick = 0;
-  
+  let orientation = 'white'; // or 'black'
+  let dstart = "";
+  let dlast = "";
 
 
 
@@ -90,6 +92,10 @@ function allowlegalmoves() {
       return false;
     }
   }
+
+  
+
+        
 
   function onDrop(source, target, piece) {
   
@@ -244,10 +250,38 @@ function allowlegalmoves() {
     $moveSourceId.val(moveSourceArray);
     // $wiremoveSourceId.html(moveSourceArray); // updating
     $wiremoveSourceId.html(moveSourceArrayDynamicFromKey); // updating
+
+
+    const svg = document.getElementById('arrows');
+    svg.innerHTML = ''; // clear previous arrows
+    
+    getArrowMove();
+
+
   }
 
 
+  function getArrowMove(){
+    setTimeout(function() {
+      const svg = document.getElementById('arrows');
+      svg.innerHTML = ''; // clear previous arrows
+      
+      
+      
+      document.getElementById("arrows").classList.remove('hidden');
+      document.getElementById("arrows").style.opacity = 1;
 
+      setInterval(function(){
+        dstart = document.getElementById("best_move_start").innerText;
+        dlast = document.getElementById("best_move_last").innerText;
+
+      console.log(dstart+" - "+dlast);
+        drawArrow(dstart, dlast);
+      })
+      
+
+    }, 1700);
+  }
 
 
   allowlegalmoves.createFenData = function(){
@@ -456,6 +490,7 @@ function allowlegalmoves() {
     onDragStart: onDragStart,
     onDrop: onDrop,
     onSnapEnd: onSnapEnd,
+    orientation: orientation,
   };
 
   board = Chessboard("myBoard", config);
@@ -468,29 +503,72 @@ function allowlegalmoves() {
   });
   $("#btnflip").on("click", board.flip);
 
+
+
+  function squareToCoords(square) {
+      const files = 'abcdefgh';
+      const squareSize = 96; // 400px board / 8
+
+      let file = files.indexOf(square[0]);
+      let rank = 8 - parseInt(square[1]);
+
+      if (orientation === 'black') {
+      file = 7 - file;
+      rank = 7 - rank;
+      }
+
+      return {
+      x: file * squareSize + squareSize / 2,
+      y: rank * squareSize + squareSize / 2
+      };
+  }
+
+  function drawArrow(from, to, color = 'red') {
+      const svg = document.getElementById('arrows');
+      svg.innerHTML = ''; // clear previous arrows
+
+      const start = squareToCoords(from);
+      const end = squareToCoords(to);
+
+      const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      arrow.setAttribute('x1', start.x);
+      arrow.setAttribute('y1', start.y);
+      arrow.setAttribute('x2', end.x);
+      arrow.setAttribute('y2', end.y);
+      arrow.setAttribute('stroke', color);
+      arrow.setAttribute('stroke-width', '4');
+      arrow.setAttribute('marker-end', 'url(#arrowhead)');
+
+      const marker = document.createElementNS('http://www.w3.org/2000/svg', 'marker');
+      marker.setAttribute('id', 'arrowhead');
+      marker.setAttribute('markerWidth', '10');
+      marker.setAttribute('markerHeight', '7');
+      marker.setAttribute('refX', '9');
+      marker.setAttribute('refY', '3.5');
+      marker.setAttribute('orient', 'auto');
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', 'M0,0 L0,7 L10,3.5 z');
+      path.setAttribute('fill', color);
+      marker.appendChild(path);
+
+      svg.appendChild(marker);
+      svg.appendChild(arrow);
+  }
+
+  allowlegalmoves.flipBoard = function() {
+      orientation = (orientation === 'white') ? 'black' : 'white';
+      board.orientation(orientation);
+      drawArrow(dstart, dlast); // re-draw with flipped coords
+  }
+
+
+
+
+
+
+
   updateStatus();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

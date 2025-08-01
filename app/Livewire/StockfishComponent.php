@@ -17,6 +17,8 @@ class StockfishComponent extends Component
     public $getAllNotations = [];
     public $counter = 0;
     public $toggleFlip;
+    public $best_move_start;
+    public $best_move_last;
 
     public $getTurn = '';
 
@@ -134,6 +136,10 @@ class StockfishComponent extends Component
                 $explodestring = explode(" ", $string); 
                 $moveStart = substr($explodestring[0], 0, 2);
                 $moveEnd = substr($explodestring[0], 2, 2);
+
+                $this->best_move_start = $moveStart;
+                $this->best_move_last = $moveEnd;
+
                 $formattedMove = "<span class='bestmovespan'>Best move is </span>".$getOdd." <pan>".$moveStart . '-' . $moveEnd."</span>";
                 if(count($explodestring) === 1){
                     $checkmateWord = "<span class='bestmovecmate'>, checkmate!</span>";
@@ -142,6 +148,8 @@ class StockfishComponent extends Component
 
             }else{
                 $formattedMove = "<span class='bestmovegover'>Geme over, checkmate!</span>";
+                $this->best_move_start = "";
+                $this->best_move_last = "";
                 
             }
 

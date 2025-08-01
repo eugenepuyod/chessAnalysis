@@ -4,9 +4,21 @@
             <div class="p-6 text-gray-900 dark:text-gray-100">
                 
                 <link rel="stylesheet" href="/css/chessboard-1.0.0.min.css" />
+                <style>
+                    #arrows {
+                        transition: opacity 0.5s ease;
+                        opacity: 1;
+                    }
+                    #arrows.hidden {
+                        opacity: 0;
+                        pointer-events: none; /* Prevent interaction when hidden */
+                    }
+                </style>
+
                 <main>
                     <div class="grid grid-cols-3 gap-4">
-                        <div wire:ignore id="myBoard" class="col-span-2 rounded"></div>
+                        <div wire:ignore id="myBoard" class="col-span-2 rounded relative z-1"></div>
+                        <svg wire:ignore id="arrows" class="arrow col-span-2 w-[768px] h-[768px] absolute z-2 pointer-events-none"></svg>
                         
                         <div class="text-[#C3C3C2] bg-[#262522] overflow-hidden p-[10px] rounded-md">    
                             @livewire('inner-nav')
@@ -74,7 +86,7 @@
                                     </button>
                                 </div>
                                 <div class="w-[50%] text-center float-left">
-                                    <button wire:click="toggleClick" class="w-[99%] bg-[#3C3B39] hover:bg-[#454341] text-[#C3C3C2] font-bold py-2 rounded" id="btnflip">
+                                    <button wire:click="toggleClick" onclick="allowlegalmoves.flipBoard()" class="w-[99%] bg-[#3C3B39] hover:bg-[#454341] text-[#C3C3C2] font-bold py-2 rounded" id="btnflip-disabled">
                                         <div style="margin:0 auto" class="w-[133px] display-block">
                                             <svg class="h-6 w-6 text-[#C3C3C2] absolute hover:text-[#fff]"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
                                             <span class="ml-[30px] hover:text-[#fff]">Flip Position</span>
