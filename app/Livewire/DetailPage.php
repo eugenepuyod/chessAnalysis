@@ -17,12 +17,16 @@ class DetailPage extends Component
     public $fenedVariantion = [];
     public $moveVariation = [];
     public $data = [];
+    public $orientation = "white";
     
 
     public function mount(){
         $this->userId = Auth::id();
 
         $this->id = request()->query('id');
+        if(request()->query('orientation') !== null){
+            $this->orientation = request()->query('orientation');
+        }
         // Get movesource
         $getMoveSource = MovesModel::where('game_id', $this->id)->get();
         $getGame = GameModel::where('id', $this->id)->get();

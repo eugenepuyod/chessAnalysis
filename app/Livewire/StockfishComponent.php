@@ -19,6 +19,7 @@ class StockfishComponent extends Component
     public $toggleFlip;
     public $best_move_start;
     public $best_move_last;
+    public $deepLevel = 999;
 
     public $getTurn = '';
 
@@ -29,6 +30,10 @@ class StockfishComponent extends Component
         $this->inputValue = $value;  // Update the property with the received value
         $this->fen = $value;
 
+    }
+    public function updateDeepLevel($value)
+    {
+        $this->deepLevel = $value;
     }
 
     public function updateGetTurn($value){
@@ -67,7 +72,7 @@ class StockfishComponent extends Component
             fwrite($pipes[0], "position fen $this->fen\n");
 
             // Limit the time for analysis to 1000 milliseconds (1 second)
-            fwrite($pipes[0], "go movetime 1000\n");  // 1000 ms = 1 second
+            fwrite($pipes[0], "go movetime $this->deepLevel\n");  // 1000 ms = 1 second
 
             // Buffer to collect the output
             $output = '';

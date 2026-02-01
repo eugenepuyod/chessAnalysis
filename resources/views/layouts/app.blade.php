@@ -30,7 +30,7 @@
             @endif
 
             <!-- Page Content -->
-            <main>
+            <main class="bg-[#312e2b] overflow-hidden min-h-screen">
                 {{ $slot }}
             </main>
         </div>

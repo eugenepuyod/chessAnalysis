@@ -15,7 +15,7 @@
         
     </div>
     <hr class="mt-1" style="border-top: 1px solid #3C3B39" />
-    <div class="post-request-variation mt-[10px] h-[180px] position-relative overflow-y-auto">
+    <div class="post-request-variation mt-[10px] h-[166px] position-relative overflow-y-auto">
         <ul>
             @foreach ($mainGameVarArray as $key => $variation)
                 @if ($key%2==0)

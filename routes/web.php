@@ -12,6 +12,7 @@ use App\Livewire\AllGames;
 use App\Livewire\DetailPage;
 use App\Livewire\HomePage;
 use App\Livewire\NewPage;
+use App\Livewire\ScrappingPage;
 use App\Livewire\SetBoard;
 use App\Livewire\StockDetails;
 
@@ -48,6 +49,10 @@ Route::get('home', HomePage::class)
 Route::get('details', DetailPage::class)
     ->middleware(['auth'])
     ->name('details');
+
+Route::get('scrapping', ScrappingPage::class)
+    ->middleware(['auth'])
+    ->name('scrapping');
 
 Route::get('all-games', AllGames::class)
     ->middleware(['auth'])

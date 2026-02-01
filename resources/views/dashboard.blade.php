@@ -8,12 +8,15 @@
     <div>
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="py-[65px] text-gray-900 dark:text-gray-100">
+                <div class="pt-[72px] p-6 text-gray-900 dark:text-gray-100">
                     
                     <link rel="stylesheet" href="/css/chessboard-1.0.0.min.css" />
+
                     <main>
-                        <div class="grid grid-cols-3 gap-4">
-                            <div class="board relative col-span-2 rounded">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                        {{-- <div class="grid grid-cols-3 gap-4"> --}}
+                            {{-- <div class="board relative col-span-2 rounded">
+                                
                                 <div class="flex items-center justify-between absolute z-10 top-[-55px] w-[100%]">
                                     <div class="flex space-x-2">
                                         <p class="bg-[#4B4847] p-[7px] rounded"><img class="w-[35px] h-[35px]" src="/profile/man-user-black.svg"></img></p>
@@ -44,8 +47,26 @@
                                     </div>
                                 </div>
 
-                                {{-- <div>My board here</div> --}}
+                                
                                 <div wire:ignore.self id="myBoard"></div>
+                            </div> --}}
+
+                            <div class="lg:col-span-2 flex justify-center">
+                                <div class="relative w-full max-w-[768px] aspect-square" id="board-wrapper">
+                                    <div
+                                        wire:ignore.self
+                                        id="myBoard"
+                                        class="absolute inset-0 z-1"
+                                    ></div>
+
+                                    {{-- <svg
+                                        wire:ignore
+                                        id="arrows"
+                                        class="absolute inset-0 z-2 w-full h-full pointer-events-none"
+                                        viewBox="0 0 768 768"
+                                        preserveAspectRatio="xMidYMid meet"
+                                    ></svg> --}}
+                                </div>
                             </div>
                             
                             <div class="text-[#C3C3C2] bg-[#262522] overflow-hidden p-[10px] rounded-md">    
@@ -123,7 +144,7 @@
                                 </div>
                             </div>
                         </div>
-                        @livewire('promotion');
+                        @livewire('promotion')
 
                     </main>
     

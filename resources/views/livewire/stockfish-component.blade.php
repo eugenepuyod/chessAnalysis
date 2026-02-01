@@ -4,6 +4,7 @@
         <hr class="pt-[2px] mt-[16px] pb-[10px]" style="border-top: 1px solid #3C3B39" />
         <div style="position: relative;">
             <style>.bestmovebg{border:1px solid #fff;display:inline-block;width:15px;height:15px}.bestmovebg.bestbgw{background-color:#fff}.bestmovebg.bestbgb{background-color:#000}.bestmovespan{font-size:14px;font-weight:100}</style>
+            
             {{-- <strong>You entered:</strong> {{ $inputValue }}
             <p>Fen String: {{ $fen }}</p> --}}
             {{-- <p class="font-bold position-relative">Chess AI Analysis <span class="absolute text-[13px]" style="right:0">Depth=245 | Stockfish 17.1</span></p>
@@ -22,7 +23,7 @@
                 </div>
             </button>
 
-            <div class="allnotaions relative h-[200px] overflow-x-auto">
+            <div class="allnotaions relative h-[156px] overflow-x-auto">
                 {{-- <p wire:loading class="text-[13px] pb-2 text-[#C3C3C2]">Analizing ...</p> --}}
                 
                 <ul>
@@ -49,10 +50,28 @@
             <p class="h-[24px] mt-2" id="fbestmove"><strong class="flex items-center justify-left space-x-2">{!! $filster_best_move !!}</strong></p>
         </div>
         
-        <button id="sendDataBtn" class="hidden bg-red-600 hover:bg-red-700 px-2 py-2 text-white rounded"">Get best move from stockfish</button>
-        <button wire:click="callMethod" id="callmethod" class="hidden bg-yellow-600 hover:bg-yellow-700 px-2 py-2 mx-2 my-2 text-white rounded"">submit stockfish</button>
+        <button id="sendDataBtn" class="hidden bg-red-600 hover:bg-red-700 px-2 py-2 text-white rounded">Get best move from stockfish</button>
+        <button wire:click="callMethod" id="callmethod" class="hidden bg-yellow-600 hover:bg-yellow-700 px-2 py-2 mx-2 my-2 text-white rounded">submit stockfish</button>
 
         <div class="hidden" id="getTurn"></div>
+        {{-- {{$deepLevel}} --}}
+        <div class="flex items-start my-[10px]">
+            <select name="deepLevel" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" id="deepLevel" wire:model="deepLevel">
+                <option value="999">Select depth level analysis</option>
+                <option value="100">0.1 Second depth level</option>
+                <option value="200">0.2 Second depth level</option>
+                <option value="300">0.3 Second depth level</option>
+                <option value="400">0.3 Second depth level</option>
+                <option value="500">0.5 Second depth level</option>
+                <option value="1000">1 Second depth level</option>
+                <option value="2000">2 Seconds depth level</option>
+                <option value="3000">3 Seconds depth level</option>
+                <option value="4000">4 Seconds depth level</option>
+                <option value="5000">5 Seconds depth level</option>
+                <option value="6000">6 Seconds depth level</option>
+                
+            </select>
+        </div>
     </div>
     
     
@@ -62,11 +81,13 @@
             // Example JavaScript variable
             let jsVariable = document.getElementById("fen").innerText;
             let getTurn = document.getElementById("getTurn").innerText;
+            let deepLevel = document.getElementById("deepLevel").value;
             
             // Emit the event to the Livewire component
             // Livewire.emit('updateInputValue', jsVariable);
             @this.set('inputValue', jsVariable);
             @this.set('fen', jsVariable);
+            @this.set('deepLevel', deepLevel);
 
             
             @this.set('getTurn', getTurn);
