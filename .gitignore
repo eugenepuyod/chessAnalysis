@@ -6,7 +6,8 @@
 /storage/*.key
 /storage/pail
 /vendor
-/app/LiveWire/StockfishComponent.php
+/public/stockfish18.exe
+/public/stockfish.exe
 .env
 .env.backup
 .env.production
