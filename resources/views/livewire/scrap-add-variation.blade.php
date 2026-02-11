@@ -1,7 +1,7 @@
 <div>
     <!-- Main modal -->
     <div  class="pb-[10px]">
-        <button wire:ignore.self data-modal-target="crud-modal" data-modal-toggle="crud-modal" id="scrapsavebutton" class="hidden w-[100%] bg-[#81B64C] hover:bg-[#A3D160] text-white font-bold py-2 rounded">
+        <button wire:ignore.self data-modal-target="crud-modal" data-modal-toggle="crud-modal" id="scrapsavebutton" class="hiddens w-[100%] bg-[#81B64C] hover:bg-[#A3D160] text-white font-bold py-2 rounded">
             <div style="margin:0 auto" class="w-[100px] display-block">
                 <svg class="h-6 w-6 text-white absolute hover:text-[#fff]"  fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
                 <span class="text-[18px] hover:text-[#fff]">Save</span>
@@ -62,9 +62,16 @@
                             {{-- <span>Display test here </span> --}}
                             
                             
+                            
+                            
                             <div class="col-span-2">
                                 <label for="name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Name <span class="text-red-500">*</span></label>
-                                <input wire:model.live="name" type="text" name="name" id="name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" placeholder="Type game name">
+                                <input wire:model.live="name" 
+                                    type="text" 
+                                    name="name" 
+                                    id="name" 
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" placeholder="Type game name"
+                                >
                                 @error('name')
                                     <span class="text-red-500 text-[12px]">{{ $message }}</span>
                                 @enderror
@@ -73,7 +80,7 @@
                             <div class="col-span-2 sm:col-span-1">
                                 <label for="player" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Players</label>
                                 <select wire:model.live="player" id="player" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
-                                    <option selected="">Select Players</option>
+                                    <option selected="" disabled>Select Players</option>
                                     <option value="1">Carlsen</option>
                                     <option value="2">Kasparov</option>
                                 </select>
@@ -82,16 +89,31 @@
                             <div class="col-span-2 sm:col-span-1">
                                 <label for="category" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Category</label>
                                 <select wire:model.live="category" id="category" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
-                                    <option selected="">Select Category</option>
-                                    <option value="1">Play Game</option>
-                                    <option value="2">Booked Game</option>
+                                    <option selected="" disabled>Select Category</option>
+                                    <option value="1" selected>Book</option>
+                                    <option value="2" selected>Play</option>
                                 </select>
                             </div>
+
+                            {{-- <div class="col-span-2 sm:col-span-1">
+                                <label for="flag" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Flag</label>
+                                <select wire:model.live="flag" 
+                                id="flag" 
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
+                                    <option selected="" disabled>Select Flag</option>    
+                                    <option value="1">Lichess</option>
+                                    <option value="2">Other</option>
+                                </select>
+                            </div> --}}
 
 
                             <div class="col-span-2">
                                 <label for="description" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Description <span class="text-red-500">*</span></label>
-                                <textarea wire:model.live="description" id="description" rows="4" class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Write game description here">
+                                <textarea wire:model.live="description" 
+                                    id="description" 
+                                    rows="5" 
+                                    class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Write game description here"
+                                >
                                     
                                 </textarea>
                                 @error('description')
@@ -100,6 +122,22 @@
                             
                                 
                             </div>
+
+                            {{-- <div class="col-span-2">
+                                <label for="flagdata" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Flagdata <span class="text-red-500">*</span></label>
+                                <textarea wire:model.live="flagdata" 
+                                    id="flagdata" 
+                                    rows="4" 
+                                    class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Write game description here"
+                                >
+                                    
+                                </textarea>
+                                @error('flagdata')
+                                    <span class="text-red-500 text-[12px]">{{ $message }}</span>
+                                @enderror
+                            
+                                
+                            </div> --}}
                         </div>
                         
                         <div class="flex justify-between space-x-3">

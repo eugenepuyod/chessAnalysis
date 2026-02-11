@@ -8,7 +8,7 @@ class StockfishComponent extends Component
 {
     public $analysis;
     public $bestmove = "";
-    public $stockfish_path = 'stockfish.exe';
+    public $stockfish_path = 'stockfish18.exe';
     public $fen;
     public $best_move;
     public $testcontent = "";

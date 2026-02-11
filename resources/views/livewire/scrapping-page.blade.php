@@ -2,14 +2,15 @@
     <script>
         
         var scrapsanData = "";
-        var scrapVariationData = "";
+        var scrapsan = @json($scrapSan);
+
+        // var scrapVariationData = "";
         var scrapFenData = "";
         var scrapSource = "";
         var scrapmoveId = "";
         var scrapVariationDataId = "";
 
         var scrapVariation = @json($scrapVariation);
-        var scrapsan = @json($scrapSan);
         
         
         var scrapUci = @json($scrapUci);
@@ -39,7 +40,7 @@
         <div class=" dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
             <div class="p-6 text-gray-900 dark:text-gray-100">
                 
-                <link rel="stylesheet" href="/css/chessboard-1.0.0.min.css" />
+                {{-- <link rel="stylesheet" href="/css/chessboard-1.0.0.min.css" /> --}}
                 <main>
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
                     {{-- <div class="grid grid-cols-3 gap-4"> --}}
@@ -112,7 +113,7 @@
                             </div>
                             <hr class="mt-1" style="border-top: 1px solid #3C3B39" />
                             
-                            <div class="detailsVariation h-[240px] position-relative overflow-y-auto">
+                            <div class="detailsVariation h-[215px] position-relative overflow-y-auto">
                                 {{-- <p wire:loading class="text-[13px] pb-2 text-[#C3C3C2]">Analizing ...</p> --}}
                                 
                                 <ul>
@@ -151,12 +152,13 @@
                                 </div>
 
                                 <div  class="pb-[7px]">
-                                    <button id="play" class="w-[100%] bg-[#81B64C] hover:bg-[#A3D160] text-white font-bold py-2 rounded">
+                                    <button id="play" class="w-[100%] bg-[#3C3B39] hover:bg-[#454341] text-white font-bold py-2 rounded">
                                         <div class="flex justify-center space-x-2">
                                             <svg class="h-6 w-6 text-white hover:text-[#fff]"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />  <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" /></svg>
                                             <span class="text-[18px] hover:text-[#fff]">Play</span>
                                         </div>
                                     </button>
+                                    
                                     <div id="pauseresumebutton" class="hidden">
                                         <button id="pause" class="w-[100%] bg-red-700 hover:bg-red-500 text-white font-bold py-2 rounded">
                                             <div class="flex justify-center space-x-2">
@@ -174,14 +176,10 @@
                                        
                                     </div>
                                     
+                                    
                                 </div>
 
-                                
-
-                                <div class="buttons w-[100%] overflow-hidden">
-
-                                    @livewire('scrap-add-variation')
-
+                                <div class="buttons w-[100%] overflow-hidden pb-[10px]">
                                     <div class="w-[50%] text-center float-left">
                                         <button class="w-[99%] bg-[#3C3B39] hover:bg-[#454341] text-[#C3C3C2] font-bold py-2 rounded" id="btnstart">
                                             <div style="margin:0 auto" class="w-[133px] display-block">
@@ -199,6 +197,10 @@
                                         </button>
                                     </div>
                                 </div>
+
+                                
+
+                                @livewire('scrap-add-variation',['childDetails' => $scrapDetails])
 
                                 {{-- <button id="scrapsave" class="hidden mt-[10px] w-[100%] bg-[#81B64C] hover:bg-[#A3D160] text-white font-bold py-2 rounded">
                                     <div class="flex justify-center space-x-2">
@@ -378,12 +380,12 @@
                         const div = document.getElementById('wiremoveSourceId');
                         scrapUci.forEach((move) => {
                             scrapSource += move['moves'] +" ";
-                            // scrapVariationDataId += move['moves'] +" ";
+                            scrapVariationDataId += move['moves'] +" ";
                         });
                         scrapSource = scrapSource.replace(/^"|"$/g, '');
-                        // scrapVariationDataId = scrapVariationDataId.replace(/^"|"$/g, '');
+                        scrapVariationDataId = scrapVariationDataId.replace(/^"|"$/g, '');
                         div.innerText = scrapSource;
-                        // div.innerText = scrapVariationDataId;
+                        div.innerText = scrapVariationDataId;
                     }
 
                     function fetchScrapFen(){
@@ -395,16 +397,16 @@
                         
                     }
 
-                    function fetchVariation(){
-                        const div = document.getElementById('wiregameVariantion');
+                    // function fetchVariation(){
+                    //     const div = document.getElementById('wiregameVariantion');
 
-                        scrapVariation.forEach((move) => {
-                            scrapVariationData += move['move1'] +' '+move['move2']+ ' ';
-                        });
-                        scrapVariationData = scrapVariationData.replace(/^"|"$/g, '');
-                        div.innerText = scrapVariationData;
+                    //     scrapVariation.forEach((move) => {
+                    //         scrapVariationData += move['move1'] +' '+move['move2']+ ' ';
+                    //     });
+                    //     scrapVariationData = scrapVariationData.replace(/^"|"$/g, '');
+                    //     div.innerText = scrapVariationData;
                         
-                    }
+                    // }
 
                     function fetchScrapsan(){
                         scrapsan.forEach((move) => {
@@ -494,7 +496,7 @@
                         
                     }
 
-                    fetchVariation();
+                    // fetchVariation();
                     fetchScrapFen();
                     fetchScrapSource();
                     fetchScrapsan();

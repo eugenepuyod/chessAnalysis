@@ -9,6 +9,46 @@
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <link rel="stylesheet" href="/css/chessboard-1.0.0.min.css" />
+        <style>
+            #arrows {
+                transition: opacity 0.5s ease;
+                opacity: 1;
+            }
+            #arrows.hidden {
+                opacity: 0;
+                pointer-events: none; /* Prevent interaction when hidden */
+            }
+        </style>
+        <?php 
+            // $boardBgImage = url('img/200.png');
+            $boardBgImage = "";
+            if(!empty($boardBgImage)){
+                echo "<style>
+                    .white-1e1d7 {
+                        background-color: unset;
+                    }
+                    .black-3c85d {
+                        background-color: unset;
+                    }
+                </style>";
+            }
+        ?>
+
+        <script>
+            var boardBgImage = "{{ $boardBgImage }}";
+            var boardBgUrl = "";
+            var boardBgClasses = [];
+            if(boardBgImage){
+                boardBgUrl = "url('"+boardBgImage+"')";
+                boardBgClasses = [
+                    'bg-contain',
+                    'bg-center',
+                    'bg-no-repeat'
+                ];
+            }
+            
+        </script>
         @livewireStyles
     </head>
     <body class="font-sans antialiased">

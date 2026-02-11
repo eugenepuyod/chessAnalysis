@@ -194,18 +194,17 @@ function allowlegalmoves() {
       const svg = document.getElementById('arrows');
       svg.innerHTML = ''; // clear previous arrows
       
-      
-      
       document.getElementById("arrows").classList.remove('hidden');
       document.getElementById("arrows").style.opacity = 1;
 
-      setInterval(function(){
+      let setIntval = setInterval(function(){
         dstart = document.getElementById("best_move_start").innerText;
         dlast = document.getElementById("best_move_last").innerText;
 
-      console.log(dstart+" - "+dlast);
+        console.log(dstart+" - "+dlast);
         drawArrow(dstart, dlast);
-      })
+        // clearInterval(setIntval);
+      }, 1000)
       
 
     }, 1700);

@@ -15,16 +15,16 @@ return new class extends Migration
             $table->id();
             $table->text('name');
             $table->text('description')->nullable();
-            $table->tinyInteger('rwhite')->nullable();;
-            $table->tinyInteger('rblack')->nullable();;
-            $table->tinyInteger('white')->nullable();;
-            $table->tinyInteger('black')->nullable();;
-            $table->tinyInteger('book')->nullable();;
-            $table->tinyInteger('play')->nullable();;
-            $table->tinyInteger('randomgame')->nullable();;
-            $table->tinyInteger('todo')->nullable();;
-            $table->tinyInteger('donetodo')->nullable();;
-            $table->tinyInteger('variationid')->nullable();;
+            $table->tinyInteger('rwhite')->nullable();
+            $table->tinyInteger('rblack')->nullable();
+            $table->tinyInteger('white')->nullable();
+            $table->tinyInteger('black')->nullable();
+            $table->tinyInteger('book')->nullable();
+            $table->tinyInteger('play')->nullable();
+            $table->tinyInteger('randomgame')->nullable();
+            $table->tinyInteger('todo')->nullable();
+            $table->tinyInteger('donetodo')->nullable();
+            $table->tinyInteger('variationid')->nullable();
             $table->timestamps();
         });
     }

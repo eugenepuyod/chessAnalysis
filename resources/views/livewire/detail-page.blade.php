@@ -23,7 +23,7 @@
         <div class=" dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
             <div class="p-6 text-gray-900 dark:text-gray-100">
                 
-                <link rel="stylesheet" href="/css/chessboard-1.0.0.min.css" />
+                {{-- <link rel="stylesheet" href="/css/chessboard-1.0.0.min.css" /> --}}
                 <main>
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
                     {{-- <div class="grid grid-cols-3 gap-4"> --}}
@@ -85,7 +85,121 @@
                             </div>
                             <hr class="mt-1" style="border-top: 1px solid #3C3B39" />
                             
-                            <div class="detailsVariation h-[326px] position-relative overflow-y-auto">
+                            <div class="py-[10px]">
+                                {{-- <img src="{{ asset('img/200.png') }}"> --}}
+                            @if($flag === 1)
+                                <div>
+                                    <div>
+                                        <span><a class="text-[#81B64C]" target="_blank" href="https://lichess.org/{{$scrapData['id']}}">{{$scrapData['opening']}}</a></span><br>
+                                        {{-- <span>Date: {{$scrapData['createdAt']}}</span><br><br> --}}
+                                    </div>
+                                    <div class="text-[14px]">
+                                        @if (!empty($scrapData['clock']['initial']))
+                                        <span>{{ $scrapData['clock']['initial']}}+{{$scrapData['clock']['increment']}}</span>
+                                        @if ($scrapData['rated'])
+                                            <span> * Rated </span>
+                                        @else
+                                            <span> * Casual </span>
+                                        @endif
+                                        <span class="text-transform: capitalize"> * {{ $scrapData['speed']}}</span>
+                                        
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="flex text-[14px] pb-[10px]">
+                                    @if (!empty($scrapData['winner']))
+                                        @if ($scrapData['winner'] == 'white')
+                                            <span class="text-transform: capitalize">Black {{$scrapData['status']['name']}} * {{$scrapData['winner']}} is victorious</span>                                            
+                                        @else
+                                            <span class="text-transform: capitalize">White {{$scrapData['status']['name']}} * {{$scrapData['winner']}} is victorious</span>                                            
+                                        @endif
+                                    @else
+                                        @if ($scrapData['status']['id'] == 34)
+                                            <span class="text-transform: capitalize">Insufficient material * Draw</span>    
+                                        @else
+                                            <span class="text-transform: capitalize">Draw game</span>    
+                                        @endif
+                                        
+                                    @endif
+                                </div>
+                                <div class="grid grid-cols-2">
+                                    <div class="flex text-[14px]">
+                                        <span>
+                                        <svg fill="#ffffff" height="24px" width="24px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-153.11 -153.11 654.19 654.19" xml:space="preserve" transform="rotate(0)matrix(1, 0, 0, 1, 0, 0)" stroke="#ffffff" stroke-width="34.7971"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round" stroke="#ffffff" stroke-width="69.5942"> <path d="M317.309,54.367C257.933,54.367,212.445,37.403,173.98,0C135.519,37.403,90.033,54.367,30.662,54.367 c0,97.405-20.155,236.937,143.317,293.604C337.463,291.305,317.309,151.773,317.309,54.367z M162.107,225.773l-47.749-47.756 l21.379-21.378l26.37,26.376l50.121-50.122l21.378,21.378L162.107,225.773z"></path> </g><g id="SVGRepo_iconCarrier"> <path d="M317.309,54.367C257.933,54.367,212.445,37.403,173.98,0C135.519,37.403,90.033,54.367,30.662,54.367 c0,97.405-20.155,236.937,143.317,293.604C337.463,291.305,317.309,151.773,317.309,54.367z M162.107,225.773l-47.749-47.756 l21.379-21.378l26.37,26.376l50.121-50.122l21.378,21.378L162.107,225.773z"></path> </g></svg>
+                                        </span>
+                                        @if ($scrapData['player'] != "Anonymous")
+                                            @if (!empty($scrapData['playertitle']))
+                                                <span class="font-bold text-yellow-600">{{$scrapData['playertitle']}}&nbsp;</span>
+                                            @else
+                                                <span></span>
+                                            @endif
+                                            <a class="text-[#81B64C]" target="_blank" href="https://lichess.org/@/{{$scrapData['player']}}"> {{$scrapData['player']}} ({{$scrapData['playerrating']}})</a>
+                                        @else
+                                            <span>{{$scrapData['player']}}</span>
+                                        @endif
+
+                                        @if ($scrapData['playerratingdiff'] < 0)
+                                            <span class="text-red-500">&nbsp;{{$scrapData['playerratingdiff']}}</span>
+                                        @else
+                                            <span>&nbsp;+{{$scrapData['playerratingdiff']}}</span>
+                                        @endif
+                                    </div>
+                                    
+                                    {{-- <span>Player Color: {{$scrapData['playercolor']}}</span><br> --}}
+
+                                    <div class="flex text-[14px]">
+                                        <svg fill="#000000" height="24px" width="24px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-153.11 -153.11 654.19 654.19" xml:space="preserve" transform="rotate(0)matrix(1, 0, 0, 1, 0, 0)" stroke="#000000" stroke-width="34.7971"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round" stroke="#ffffff" stroke-width="69.5942"> <path d="M317.309,54.367C257.933,54.367,212.445,37.403,173.98,0C135.519,37.403,90.033,54.367,30.662,54.367 c0,97.405-20.155,236.937,143.317,293.604C337.463,291.305,317.309,151.773,317.309,54.367z M162.107,225.773l-47.749-47.756 l21.379-21.378l26.37,26.376l50.121-50.122l21.378,21.378L162.107,225.773z"></path> </g><g id="SVGRepo_iconCarrier"> <path d="M317.309,54.367C257.933,54.367,212.445,37.403,173.98,0C135.519,37.403,90.033,54.367,30.662,54.367 c0,97.405-20.155,236.937,143.317,293.604C337.463,291.305,317.309,151.773,317.309,54.367z M162.107,225.773l-47.749-47.756 l21.379-21.378l26.37,26.376l50.121-50.122l21.378,21.378L162.107,225.773z"></path> </g></svg>
+                                        @if ($scrapData['opponent'] != "Anonymous")
+                                            @if (!empty($scrapData['opponenttitle']))
+                                                <span class="font-bold text-yellow-600">{{$scrapData['opponenttitle']}} &nbsp;</span>
+                                            @else
+                                                <span></span>
+                                            @endif
+                                            <a class="text-[#81B64C]" target="_blank" href="https://lichess.org/@/{{$scrapData['opponent']}}">{{$scrapData['opponent']}} ({{$scrapData['opponentrating']}})</a>
+                                        @else
+                                            <span>{{$scrapData['opponent']}}</span>
+                                        @endif
+
+                                        @if ($scrapData['opponentratingdiff'] < 0)
+                                            <span class="text-red-500">&nbsp;{{$scrapData['opponentratingdiff']}}</span>
+                                        @else
+                                            <span>&nbsp;+{{$scrapData['opponentratingdiff']}}</span>
+                                        @endif
+                                    </div>
+                                </div>
+
+
+                                <div class="grid grid-cols-2 text-[14px] pb-[10px]">
+                                    @if(!empty($scrapData['analysis']['white']['accuracy']) || !empty($scrapData['analysis']['black']['accuracy'])  )
+                                        <div>
+                                            <ul class="list-disc mx-[22px]">
+                                                <li>Mistake: {{$scrapData['analysis']['white']['mistake']}}</li>
+                                                <li>Blunder: {{$scrapData['analysis']['white']['blunder']}}</li>
+                                                <li>Accuracy: {{$scrapData['analysis']['white']['accuracy']}}</li>
+                                            </ul>
+                                        </div>
+                                        
+                                        <div>
+                                            <ul class="list-disc mx-[22px]">
+                                                <li>Mistake: {{$scrapData['analysis']['black']['mistake']}}</li>
+                                                <li>Blunder: {{$scrapData['analysis']['black']['blunder']}}</li>
+                                                <li>Accuracy: {{$scrapData['analysis']['black']['accuracy']}}</li>
+                                            </ul>
+                                        </div>
+                                    @endif
+                                </div>
+
+                                {{-- <span>Opponent Color: {{$scrapData['opponentcolor']}}</span><br> --}}
+
+                                
+                                {{-- <span>Orientation: {{$scrapData['orientation']}}</span><br><br> --}}
+                                    
+                            @endif 
+                            </div>
+
+                            <hr class="mt-1" style="border-top: 1px solid #3C3B39" />
+
+                            <div class="detailsVariation h-[202px] position-relative overflow-y-auto">
                                 {{-- <p wire:loading class="text-[13px] pb-2 text-[#C3C3C2]">Analizing ...</p> --}}
                                 
                                 <ul>

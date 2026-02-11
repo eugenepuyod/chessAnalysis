@@ -23,6 +23,12 @@ class GameModel extends Model
         'todo',
         'donetodo',
         'variationid',
+        'flag', 
+        'data'
+    ];
+    
+    protected $casts = [
+        'data' => 'array',
     ];
 
     public function moves(){

@@ -28,13 +28,21 @@ class ScrappingPage extends Component
     public $orientation = "";
 
     // scrapping
-    public $scrapgameid;
+    public $scrapgameid = null;
     public $scrapFen = []; // wirefened
     public $scrapUci = []; // wiremoveSourceId
     public $scrapSan = []; // wiregameVariantion
     public $scrapVariation = [];
     public $scrapMoveId = []; // wiremoveId
+    public $wplayer = []; // white player
+    public $bplayer = []; // black player
+
+
+    public $scrapDetails = [];
+    // public $scrapPlayers = "";
     public $opening;
+
+    
     public $message;
     public $scrappingnotfound = false;
     
@@ -61,7 +69,7 @@ class ScrappingPage extends Component
             $this->getScraping();
         }else{
             $this->scrappingnotfound = false;
-            $this->message = "No item found";
+            $this->message = "Lichess id not found.";
         }
 
 
@@ -142,16 +150,36 @@ class ScrappingPage extends Component
         if (!$data) {
             die("JSON decode failed");
         }
-        // Scrap data fen ...
-        $fen = $data['cfg']['data']['treeParts'] ?? null;
 
-        // Scrap data opening name
-        $this->opening = $data['cfg']['data']['game']['opening']['name'] ?? "";
+        $scriptdata = $data['cfg']['data'] ?? null;
+
+        // Scrap data fen ...
+        $fen = $scriptdata['treeParts'] ?? null;
+
+        // feed to child component
+        $this->scrapDetails = $scriptdata;
+
+        // Scrap data oppening name
+        $this->opening = $scriptdata['game']['opening']['name'] ?? "";
         
+        // // Scrap data players
+        // $playerdata = $data['cfg']['data']['player'] ?? "";
+        // $opponentdata = $data['cfg']['data']['opponent'] ?? "";
+        // if(!empty($playerdata) && !empty($opponentdata)){
+        //     $this->wplayer = $playerdata['user']['username']."(".$playerdata['rating'].")" ?? "";
+        //     $this->bplayer = $opponentdata['user']['username']."(".$playerdata['rating'].")" ?? "";
+            
+        //     $this->scrapPlayers = $this->wplayer." vs ".$this->bplayer ?? "";
+        //     $this->scrapDetails = $data['cfg']['data'];
+        // }
+       
 
         if (!$fen) {
             // die("FEN not found in page data");
-            $this->message = "FEN not found in page data";
+            $this->message = $this->scrapgameid !== null 
+            ? "Game still on going." 
+            : "No game found in page data.";
+
             $this->scrappingnotfound = false;
             return;
         }

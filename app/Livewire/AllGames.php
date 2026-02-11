@@ -15,29 +15,6 @@ class AllGames extends Component
 
     public $search = '';
 
-
-
-    // public $data = [];
-    // public function mount(){
-        
-    //     // $games = GameModel::find(1);
-        
-    //     // dd(count($games->moves));
-
-    //     dd($this->getNoMoves(1));
-        
-        
-    // }
-    // public function getNoMoves($id){
-    //     $moves = GameModel::find($id);
-    //     return count($moves->moves);
-    // }
-
-
-
-
-
-
     public function updatingSearch()
     {
         $this->resetPage();

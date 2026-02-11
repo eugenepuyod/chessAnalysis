@@ -3,7 +3,7 @@
         <div style="background-color:#262522" class=" dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
             <div class="p-6 text-gray-900 dark:text-gray-100">
                 
-                <link rel="stylesheet" href="/css/chessboard-1.0.0.min.css" />
+                {{-- <link rel="stylesheet" href="/css/chessboard-1.0.0.min.css" /> --}}
                 <main>
                     <div wire:ignore.self id="myBoard" class="pb-5" style="width: 60%; float:left"></div>
                     

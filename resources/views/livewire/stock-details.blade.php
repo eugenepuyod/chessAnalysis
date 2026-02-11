@@ -23,7 +23,7 @@
         var toggle = @json($toggle);
 
     </script>
-    <link rel="stylesheet" href="/css/chessboard-1.0.0.min.css" />
+    {{-- <link rel="stylesheet" href="/css/chessboard-1.0.0.min.css" /> --}}
     <div>
         
         <div id="rightindex" class="hidden bg-[#fff] my-[0] mx-[auto] text-center">0</div>

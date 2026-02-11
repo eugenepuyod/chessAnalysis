@@ -6,7 +6,7 @@ use Livewire\Component;
 
 class ChidComponent extends Component
 {
-    public $aIstockfish_path = 'stockfish.exe';
+    public $aIstockfish_path = 'stockfish18.exe';
     public $aiFen;
     public $aiBestMove;
     public $filterBestMove;
